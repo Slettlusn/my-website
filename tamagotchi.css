@@ -20,6 +20,17 @@ body {
   margin: 0;
 }
 
+.scanlines {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+  background:
+    linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.025) 50%),
+    linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.03));
+  background-size: 100% 8px, 3px 100%;
+}
+
 .tamagotchi-page {
   min-height: 100vh;
   display: grid;
@@ -27,7 +38,7 @@ body {
   padding: 20px;
   color: var(--window-darkest);
   background-color: #f5cfe3;
-  background-image: url("bilder/bg.png");
+  background-image: url("bilder/tamagotchi-pink.jpg");
   background-repeat: no-repeat;
   background-attachment: fixed;
   background-size: cover;
@@ -51,108 +62,128 @@ body {
   transform: translateY(0);
 }
 
-.luno-window {
-  width: min(520px, calc(100vw - 24px));
-  padding: 3px;
-  overflow: hidden;
-  background: var(--window-light);
-  border: 2px solid var(--window-dark);
-  border-radius: 2px;
-  box-shadow:
-    inset 2px 2px var(--window-lightest),
-    inset -2px -2px var(--window-shadow),
-    5px 7px 18px rgba(73, 42, 59, 0.28);
-}
-
-.luno-titlebar {
-  min-height: 32px;
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  padding: 4px 5px 4px 7px;
-  color: var(--window-title-text);
-  background:
-    linear-gradient(90deg, var(--window-dark), rgba(119, 72, 95, 0.28)),
-    var(--window-shadow);
-  letter-spacing: 0.02em;
-}
-
-.luno-titlebar strong {
-  flex: 1;
-}
-
-.luno-title-icon {
-  font-size: 17px;
-  line-height: 1;
-}
-
-.raised {
+.homepage-button {
+  position: fixed;
+  z-index: 11;
+  top: 16px;
+  left: 16px;
+  padding: 8px 12px;
   color: var(--window-darkest);
   background: var(--window-light);
   border: 2px solid var(--window-lightest);
   border-right-color: var(--window-darkest);
   border-bottom-color: var(--window-darkest);
+  font-weight: 700;
+  text-decoration: none;
 }
 
-.raised:active {
+.homepage-button:hover,
+.homepage-button:focus-visible {
+  background: var(--window-lightest);
+  outline: 2px dotted var(--window-darkest);
+  outline-offset: 2px;
+}
+
+.homepage-button:active {
   border-color: var(--window-darkest);
   border-right-color: var(--window-lightest);
   border-bottom-color: var(--window-lightest);
 }
 
-.luno-close {
-  width: 25px;
-  height: 24px;
-  display: grid;
-  place-items: center;
-  color: var(--window-darkest);
-  font-weight: 700;
-  line-height: 1;
-  text-decoration: none;
+.tamagotchi-device {
+  position: relative;
+  width: min(780px, calc(100vw - 24px));
+  aspect-ratio: 1328 / 1441;
 }
 
-.luno-address {
-  display: grid;
-  grid-template-columns: 25px auto minmax(0, 1fr);
-  align-items: center;
-  gap: 7px;
-  min-height: 39px;
-  padding: 5px;
-  border-bottom: 1px solid var(--window-shadow);
-}
-
-.luno-back {
-  width: 25px;
-  height: 24px;
-  display: grid;
-  place-items: center;
-  color: var(--window-darkest);
-  font-size: 20px;
-  line-height: 1;
-  text-decoration: none;
-}
-
-.luno-address div {
-  min-width: 0;
-  padding: 4px 7px;
+.tamagotchi-screen {
+  position: absolute;
+  z-index: 1;
+  top: 30.67%;
+  left: 22.89%;
+  width: 45.86%;
+  height: 41.36%;
   overflow: hidden;
   background: var(--window-paper);
-  border: 2px solid var(--window-shadow);
-  border-right-color: var(--window-lightest);
-  border-bottom-color: var(--window-lightest);
-  white-space: nowrap;
-  text-overflow: ellipsis;
+  border-radius: 2px;
+}
+
+.tamagotchi-frame {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+
+.device-hotspot {
+  position: absolute;
+  z-index: 3;
+  display: block;
+  border: 2px solid transparent;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.device-label {
+  position: absolute;
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  padding: 2px;
+  color: #29442e;
+  font-size: clamp(0.48rem, 0.8vw, 0.68rem);
+  font-weight: 700;
+  line-height: 1;
+  text-align: center;
+  text-shadow: 0 1px 1px rgba(255, 255, 255, 0.85);
+  pointer-events: none;
+}
+
+.device-hotspot:hover,
+.device-hotspot:focus-visible {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(57, 36, 49, 0.65);
+  outline: none;
+}
+
+.device-hotspot--home,
+.device-label--home {
+  top: 81.50%;
+  left: 26.65%;
+  width: 9.5%;
+  height: 8.75%;
+}
+
+.device-hotspot--tutorial,
+.device-label--tutorial {
+  top: 85%;
+  left: 41.25%;
+  width: 9.65%;
+  height: 7.85%;
+}
+
+.device-hotspot--credits,
+.device-label--credits {
+  top: 81.2%;
+  left: 54.75%;
+  width: 9.65%;
+  height: 8.75%;
 }
 
 .luno-content {
-  height: clamp(300px, 54vh, 450px);
-  margin: 5px;
+  min-height: 0;
+  height: 100%;
+  margin: 0;
   padding: 0;
   overflow: hidden;
   background: var(--window-paper);
-  border: 2px solid var(--window-dark);
-  border-right-color: var(--window-lightest);
-  border-bottom-color: var(--window-lightest);
+  border: 0;
 }
 
 .luno-frame {
@@ -204,7 +235,7 @@ body {
 
 .tamagotchi-feature {
   display: block;
-  width: min(100%, 330px);
+  width: min(100%, 400px);
   height: auto;
   margin: 0 auto;
   border: 5px solid var(--window-lightest);
@@ -212,49 +243,114 @@ body {
   object-fit: cover;
 }
 
-.luno-shortcuts {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  margin: 0 5px 3px;
+.tutorial-section {
+  max-width: 564px;
+  margin: 28px auto 0;
+  text-align: left;
 }
 
-.luno-shortcuts a {
-  min-width: 0;
-  min-height: 72px;
-  display: grid;
-  place-items: center;
-  align-content: center;
-  gap: 4px;
-  padding: 7px 3px;
+.tutorial-section h2 {
+  margin: 0 0 14px;
+  color: var(--window-dark);
+  font-family: Georgia, serif;
+  font-size: clamp(1.25rem, 5vw, 1.6rem);
+  line-height: 1.2;
+}
+
+.tutorial-section p {
+  max-width: none;
+  margin: 14px 0 0;
+}
+
+.tutorial-image {
+  display: block;
+  width: min(100%, 400px);
+  height: auto;
+  margin: 18px auto 0;
+}
+
+.tutorial-image--table {
+  width: 100%;
+}
+
+.tutorial-image-button {
+  display: block;
+  width: min(100%, 400px);
+  margin: 18px auto 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+
+.tutorial-image-button .tutorial-image {
+  width: 100%;
+  margin: 0;
+}
+
+.tutorial-image-button:focus-visible,
+.image-popup-close:focus-visible {
+  outline: 2px solid var(--window-dark);
+  outline-offset: 4px;
+}
+
+.image-popup-open {
+  overflow: hidden;
+}
+
+.image-popup {
+  width: min(70vw, 800px);
+  height: 50dvh;
+  max-width: none;
+  max-height: none;
+  padding: 16px;
+  overflow: hidden;
   color: var(--window-darkest);
-  font-size: 0.75rem;
-  text-align: center;
-  text-decoration: none;
+  background: var(--window-paper);
+  border: 2px solid var(--window-shadow);
+  box-shadow: 0 8px 32px rgba(57, 36, 49, 0.3);
 }
 
-.luno-shortcuts a span {
-  font-size: 1.45rem;
-  line-height: 1;
+.image-popup[open] {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
 
-.luno-shortcuts a:hover,
-.luno-shortcuts a:focus-visible {
-  background: rgba(255, 255, 255, 0.34);
-  outline: 1px dotted var(--window-darkest);
-  outline-offset: -5px;
+.image-popup::backdrop {
+  background: rgba(57, 36, 49, 0.72);
+}
+
+.image-popup-close {
+  display: block;
+  align-self: flex-end;
+  flex-shrink: 0;
+  margin: 0;
+  padding: 8px 12px;
+  color: var(--window-darkest);
+  background: var(--window-lightest);
+  border: 1px solid var(--window-shadow);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.image-popup-content {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.image-popup-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
 @media (max-width: 480px) {
   .tamagotchi-page {
     padding: 12px;
-  }
-
-  .luno-content {
-    height: min(390px, 51vh);
-  }
-
-  .luno-shortcuts a {
-    min-height: 62px;
-    font-size: 0.64rem;
   }
 }

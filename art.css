@@ -1,0 +1,95 @@
+/* Shared window, navigation, and footer styles come from aboutMe.css. */
+.gallery-header {
+  overflow: hidden;
+  border: 1px solid #b3c4dc;
+  border-radius: 5px;
+  background: #fff;
+  box-shadow: 3px 3px 0 #e9d7e780;
+  text-align: center;
+}
+
+.gallery-cover {
+  display: grid;
+  place-items: center;
+  min-height: 154px;
+  padding: 25px 15px;
+  border-bottom: 1px solid #c7bfda;
+  background: linear-gradient(#fff7, #fff7), url("bilder/pink-blue-stars.jpg") center 46% / cover;
+}
+
+.gallery-cover h1 {
+  color: #7d3e69;
+  font-family: var(--heading-font);
+  font-size: clamp(27px, 4vw, 48px);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -1px;
+  text-shadow: 0 1px 1px #fff;
+}
+
+.gallery-cover h1 > span { margin: 0 14px; color: #547fa7; font-size: .65em; vertical-align: 3px; }
+.gallery-info { padding: 13px 16px; color: #4b5a7d; background: linear-gradient(100deg, #fff6fc, #edf9ff); font-size: 13px; }
+.gallery-info > span { margin: 0 10px; color: #976480; }
+
+.art-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 23px;
+}
+
+.gallery-tile { aspect-ratio: 1 / 1; }
+.gallery-tile:nth-child(4n + 2), .gallery-tile:nth-child(4n + 3) { border-color: #c695b5; background: linear-gradient(135deg, #fff5fc, #f9dcec 55%, #e7f2ff); box-shadow: 3px 3px 0 #efdbeb80; }
+.gallery-image-link { display: block; width: 100%; height: 100%; border-radius: 2px; }
+.gallery-image-link:focus-visible { outline-offset: -4px; }
+.gallery-tile img { object-position: center 25%; transition: filter 150ms; }
+.gallery-image-link:hover img { filter: brightness(1.08); }
+.gallery-pixel-art img { object-position: center 15%; image-rendering: pixelated; }
+.gallery-tile figcaption { pointer-events: none; font-size: 10px; }
+
+/* Empty spaces keep the same dimensions when artwork is added later. */
+.gallery-placeholder {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border: 1px solid #fff;
+  border-radius: 2px;
+  background: radial-gradient(circle at 50% 44%, #fff 0%, #fff0 55%), radial-gradient(#9db6d04d .7px, transparent .7px) 0 0 / 12px 12px, linear-gradient(140deg, #edfaff, #f4f1ff 65%, #fce8f3);
+}
+.gallery-placeholder > span { color: #87a7c0; font-size: clamp(45px, 8vw, 95px); line-height: 1; text-shadow: 2px 2px 0 #fff, -1px -1px 0 #fff; }
+.gallery-tile:nth-child(4n + 2) .gallery-placeholder, .gallery-tile:nth-child(4n + 3) .gallery-placeholder { background: radial-gradient(circle at 50% 44%, #fff 0%, #fff0 55%), radial-gradient(#cc9cb54d .7px, transparent .7px) 0 0 / 12px 12px, linear-gradient(140deg, #fff2fa, #faeaf4 65%, #eaf5ff); }
+.gallery-tile:nth-child(4n + 2) .gallery-placeholder > span, .gallery-tile:nth-child(4n + 3) .gallery-placeholder > span { color: #bc8eaf; }
+
+@media (max-width: 1000px) {
+  .art-gallery { gap: 17px; }
+}
+
+@media (max-width: 760px) {
+  .gallery-cover { min-height: 130px; }
+  .gallery-info { font-size: 12px; }
+  .gallery-tile figcaption { font-size: 9px; }
+}
+
+@media (max-width: 540px) {
+  .window-title { font-size: 21px; white-space: nowrap; }
+  .window-title > span { margin: 0 4px; font-size: 17px; }
+  .gallery-cover { min-height: 112px; }
+  .gallery-cover h1 { font-size: 28px; }
+  .gallery-cover h1 > span { margin: 0 6px; }
+  .gallery-info { padding: 11px 8px; font-size: 10px; }
+  .gallery-info > span { margin: 0 4px; }
+  .art-gallery { gap: 12px; margin-top: 20px; }
+  .gallery-tile figcaption { font-size: 8px; }
+}
+
+@media (max-width: 360px) {
+  .window-title { font-size: 18px; }
+  .window-title > span { margin: 0 3px; font-size: 14px; }
+  .gallery-cover h1 { font-size: 25px; }
+  .gallery-cover h1 > span { margin: 0 3px; }
+  .gallery-info { font-size: 9px; }
+  .art-gallery { gap: 10px; }
+  .gallery-tile figcaption { font-size: 7px; }
+  .gallery-tile figcaption > span:first-child { display: inline; }
+}
